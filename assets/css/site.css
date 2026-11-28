@@ -38,7 +38,6 @@ a{color:inherit}
 .u212-hd.is-solid{height:56px;background:color-mix(in srgb,var(--ux-surface) 78%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--ux-line),0 8px 20px -14px var(--ux-shadow-strong)}
 
 @media (max-width:560px){.hd-nav{gap:0}.hd-nav a{padding:8px 7px;font-size:13px}.u212-hd .brand{font-size:15px}}
-@media (max-width:380px){.hd-nav a[href="#fit"]{display:none}}
 @media (prefers-reduced-motion: reduce){.u212-hd{transition:none}}
 
 /* ---------- Lucian UX/UI Prompt #219 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#219
@@ -84,36 +83,6 @@ html.vt-run::view-transition-new(root){animation:u219-reveal .7s cubic-bezier(.6
 .list li{font-size:15px;font-weight:700;line-height:1.45}
 .list small{display:block;font-size:13px;font-weight:600;color:var(--ux-ink-3)}
 
-/* ---------- Lucian UX/UI Prompt #044 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#044
-   FAQ accordion. Adapted: full width, ten items, headings wrap the buttons. ---------- */
-.u044{position:relative;display:flex;flex-direction:column;gap:8px;max-width:860px}
-.u044 h3{margin:0;font:inherit}
-.u044-it{position:relative;border-radius:4px;background:var(--ux-page);box-shadow:0 0 0 1px var(--ux-line);transition:background-color .4s var(--ux-ease),box-shadow .5s var(--ux-ease),transform .5s var(--ux-spring)}
-.u044-it.open{background:var(--ux-surface);box-shadow:0 0 0 1px var(--ux-line-2),0 22px 40px -22px var(--ux-shadow-strong);transform:translateY(-2px)}
-.u044-q{position:relative;display:flex;align-items:center;gap:14px;width:100%;min-height:62px;padding:10px 14px 10px 18px;border:0;border-radius:4px;background:none;font-size:16px;font-weight:720;letter-spacing:-.02em;color:var(--ux-ink);text-align:left}
-.u044-q:focus-visible{outline:2px solid var(--ux-accent);outline-offset:2px}
-.u044-n{font-size:13px;font-weight:800;color:var(--ux-ink-3);font-variant-numeric:tabular-nums;transition:color .3s}
-.u044-it.open .u044-n{color:var(--ux-accent)}
-.u044-t{flex:1}
-.u044-pm{position:relative;width:30px;height:30px;flex:none;border-radius:50%;background:var(--ux-surface-2);box-shadow:none;transition:background-color .35s var(--ux-ease),box-shadow .35s,transform .45s var(--ux-spring)}
-@media (hover:hover){.u044-q:hover .u044-pm{transform:scale(1.1)}}
-.u044-q:active .u044-pm{transform:scale(.9)}
-.u044-pm::before,.u044-pm::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:2px;margin:-1px 0 0 -5.5px;border-radius:2px;background:var(--ux-ink);transition:transform .5s var(--ux-spring),background-color .3s}
-.u044-pm::after{transform:rotate(90deg)}
-.u044-it.open .u044-pm{background:var(--ux-ink);box-shadow:none}
-.u044-it.open .u044-pm::before,.u044-it.open .u044-pm::after{background:var(--ux-page)}
-.u044-it.open .u044-pm::after{transform:rotate(180deg)}
-.u044-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ux-ease)}
-.u044-it.open .u044-body{grid-template-rows:1fr}
-.u044-body>div{overflow:hidden;min-height:0}
-.u044-a{padding:0 20px 18px 48px;opacity:0;transform:translateY(-8px);transition:opacity .25s var(--ux-ease),transform .45s var(--ux-spring)}
-.u044-it.open .u044-a{opacity:1;transform:none;transition-delay:.12s}
-.u044-a p{margin:0;font-size:15.5px;line-height:1.7;color:var(--ux-ink-2)}
-.u044-a a{display:inline-flex;align-items:center;gap:4px;margin-top:10px;font-size:14.5px;font-weight:750;color:var(--ux-accent);text-decoration:none}
-.u044-a a:focus-visible{outline:2px solid var(--ux-accent);outline-offset:2px;border-radius:4px}
-.u044-a a i{font-style:normal;transition:transform .3s var(--ux-spring)}
-@media (hover:hover){.u044-a a:hover i{transform:translateX(3px)}}
-@media (max-width:560px){.u044-a{padding-left:18px}}
 
 /* ---------- Lucian UX/UI Prompt #039 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#039
    Sliding pill tabs. Adapted: filters the work cards; the tab row scrolls sideways on narrow screens. ---------- */
@@ -263,14 +232,7 @@ html.vt-run::view-transition-new(root){animation:u219-reveal .7s cubic-bezier(.6
 .profile figcaption p:not(.profile-h){margin:14px 0 0;font-size:15px;line-height:1.8;color:var(--ux-ink-2)}
 .profile strong{color:var(--ux-ink);font-weight:750}
 
-/* Fit + Work */
-.u044-it{background:transparent;border-radius:0;box-shadow:none;border-top:1px solid var(--ux-line-2)}
-.u044-it:last-child{border-bottom:1px solid var(--ux-line-2)}
-.u044-it.open{background:transparent;box-shadow:none;border-top-color:var(--ux-ink);transform:none}
-.u044-q{min-height:72px;padding:14px 4px;border-radius:0;font-size:clamp(17px,1.8vw,21px);font-weight:600}
-.u044-n{min-width:2.2em;font-weight:500}
-.u044-a{padding:0 4px 24px calc(2.2em + 18px)}
-.u044{max-width:none;gap:0}
+/* Work */
 .u039-tabs{background:transparent;box-shadow:inset 0 0 0 1px var(--ux-line-2)}
 .u039-tab{font-weight:500}
 .work{border-radius:4px;box-shadow:none;background:var(--ux-surface)}
@@ -297,29 +259,8 @@ html.vt-run::view-transition-new(root){animation:u219-reveal .7s cubic-bezier(.6
 /* Career: bars on a 2019–2027 axis; older jobs sit lower and get lighter */
 .career{padding:24px 22px 20px;border-radius:4px;background:var(--ux-surface);box-shadow:0 0 0 1px var(--ux-line)}
 
-/* Fit Check: two columns of capability statements */
-@media (min-width:900px){
-  .u044{display:grid;grid-template-columns:1fr 1fr;column-gap:48px;align-items:start}
-  .u044-it:nth-last-child(-n+2){border-bottom:1px solid var(--ux-line-2)}
-}
-.u044-q{align-items:flex-start;padding-top:20px;padding-bottom:20px;font-size:clamp(16px,1.45vw,19px);line-height:1.45}
-.u044-n,.u044-pm{margin-top:2px}
-
 /* Work: design / marketing chips next to the tabs */
 .u039{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
-
-/* Fit Check: two independent columns, so opening an item never pushes the other column.
-   On narrow screens the columns dissolve and items follow their number (order). */
-.u044{display:flex;flex-direction:column}
-.u044-col{display:contents}
-.u044 .u044-it:nth-last-child(-n+2){border-bottom:0}
-.u044 .u044-it:last-child{border-bottom:0}
-.u044 .u044-col:last-child .u044-it:last-child{border-bottom:1px solid var(--ux-line-2)}
-@media (min-width:900px){
-  .u044{display:grid;grid-template-columns:1fr 1fr;column-gap:48px;align-items:start}
-  .u044-col{display:block}
-  .u044 .u044-col .u044-it:last-child{border-bottom:1px solid var(--ux-line-2)}
-}
 
 .cat-chk{position:relative;display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 18px 0 14px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--ux-line-2);font-size:14.5px;font-weight:500;color:var(--ux-ink-2);cursor:pointer;transition:box-shadow .3s var(--ux-ease),color .3s var(--ux-ease),transform .45s var(--ux-spring)}
 .cat-chk:active{transform:scale(.96)}
@@ -818,18 +759,9 @@ html.lenis,.lenis.lenis-smooth{scroll-behavior:auto!important}
 .bp-txt p+p{margin-top:12px!important}
 
 /* ===== Round 46: addd / 개인 sub-items under each Work category ===== */
-.wk-subs{list-style:none;margin:6px 0 22px 4px;padding:0;display:grid;gap:2px}
-.wk-sub{display:inline-flex;align-items:baseline;gap:8px;padding:4px 0;font-size:15px;font-weight:500;color:var(--ux-ink);text-decoration:none;opacity:.32;transition:opacity .35s var(--ux-ease)}
-.wk-sub span{font-size:11.5px;font-weight:600;font-variant-numeric:tabular-nums;opacity:.7}
-.wk-sub::before{content:"";width:14px;height:1px;align-self:center;background:currentColor;opacity:.6;transition:width .35s var(--ux-ease)}
-@media (hover:hover){.wk-sub:hover{opacity:.6}}
-.wk-cats>li:has(.wk-cat[aria-current="true"]) .wk-sub[aria-current="true"]{opacity:1}
-.wk-cats>li:has(.wk-cat[aria-current="true"]) .wk-sub[aria-current="true"]::before{width:22px}
-.wk-sub:focus-visible{outline:2px solid var(--ux-ink);outline-offset:3px;border-radius:4px}
 .wk-sub-grp{display:grid;gap:18px;scroll-margin-top:calc(var(--hd-h,62px) + 32px)}
 .wk-sub-grp+.wk-sub-grp{margin-top:22px}
 .wk-sublabel{margin:0;font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--ux-ink-3)}
-@media (max-width:959px){.wk-subs{display:none}}
 
 /* Work section end: archive link below both columns, regular section spacing before Contact */
 #work{padding-bottom:clamp(96px,10vw,140px)}
@@ -990,11 +922,10 @@ html.lenis,.lenis.lenis-smooth{scroll-behavior:auto!important}
 @media (max-width:560px){.u212-hd{padding:0 16px;gap:8px}}
 @media (max-width:360px){.hd-nav a{padding:8px 5px}}
 /* inactive Work categories: readable gray instead of 20–32% opacity (≥3:1 for the large names, ≥4.5:1 for the sub-items) */
-.wk-cat,.wk-sub{opacity:1!important;transition:color .35s var(--ux-ease)}
+.wk-cat{opacity:1!important;transition:color .35s var(--ux-ease)}
 .wk-cat{color:color-mix(in srgb,var(--ux-ink) 58%,var(--ux-page))}
-.wk-sub{color:color-mix(in srgb,var(--ux-ink) 66%,var(--ux-page))}
-.wk-cat[aria-current="true"],.wk-cats>li:has(.wk-cat[aria-current="true"]) .wk-sub[aria-current="true"]{color:var(--ux-ink)}
-@media (hover:hover){.wk-cat:hover,.wk-sub:hover{color:color-mix(in srgb,var(--ux-ink) 85%,var(--ux-page))}}
+.wk-cat[aria-current="true"]{color:var(--ux-ink)}
+@media (hover:hover){.wk-cat:hover{color:color-mix(in srgb,var(--ux-ink) 85%,var(--ux-page))}}
 @media (max-width:360px){.u212-hd .brand{font-size:14px}.hd-nav a{padding:8px 4px;font-size:12px}.u219-tg{width:36px;height:36px}}
 @media (max-width:360px){.u212-hd{padding:0 12px;gap:6px}}
 
@@ -1047,10 +978,9 @@ html.lenis,.lenis.lenis-smooth{scroll-behavior:auto!important}
 .ed-end{padding-top:clamp(96px,11vw,152px)}
 @media (max-width:899px){.ed-left:empty{display:none}}
 
-/* ===== Round 60: restructure — Work moves up with three featured cards; How I Work links to works (spacing only, no new look) ===== */
+/* ===== Round 60: restructure — Work moves up with three featured cards (spacing only, no new look) ===== */
 #work .wk-feat{margin-bottom:clamp(96px,10vw,140px)}
 #work .work{scroll-margin-top:calc(var(--hd-h,62px) + 24px)}
-.u044-go a+a{margin-left:20px}
 
 /* ===== Round 61: job-specific versions — a card shows its case table when featured, its short summary in the list (display only) ===== */
 #work .wk-list .is-case{display:none}
@@ -1061,7 +991,6 @@ html.lenis,.lenis.lenis-smooth{scroll-behavior:auto!important}
 #work .wk-list .work.is-feat .is-case{display:grid}
 #work .work.is-feat:has(.work-dl) .work-sum{display:none}
 .work-badge{display:inline-flex;align-items:center;height:24px;margin-right:10px;padding:0 10px;border-radius:999px;background:var(--ux-ink);color:var(--ux-page);font-size:12px;font-weight:700;letter-spacing:0;vertical-align:middle}
-.wk-sub::before{content:none!important}
 /* badge: outlined pill so it reads as a label, apart from the filled result pill */
 .work-tag .work-badge{display:inline-flex;align-items:center;height:24px;margin-right:12px;padding:0 10px;border-radius:999px;background:none;box-shadow:inset 0 0 0 1px var(--ux-ink);color:var(--ux-ink);font-size:12px;font-weight:700;letter-spacing:0}
 
@@ -1553,7 +1482,7 @@ a.tl-card:focus-visible{outline:2px solid var(--ux-ink);outline-offset:3px}
    site.js sets --wk-t (0 light … 1 dark) and .wk-dark (tokens flip past the middle). */
 #work{background-color:var(--wk-bg,transparent)}
 #work.wk-dark{--ux-page:#0B0B0C;--ux-surface:#18181A;--ux-surface-2:#202022;--ux-surface-3:#2A2A2D;--ux-ink:#F2F2F0;--ux-ink-2:rgba(242,242,240,.74);--ux-ink-3:rgba(242,242,240,.54);--ux-line:rgba(255,255,255,.09);--ux-line-2:rgba(255,255,255,.18);--ux-accent:#F2F2F0;--ux-accent-ink:#141415;color:var(--ux-ink)}
-#work .display,#work .sec-ko,#work .wk-cat,#work .wk-sub,#work .work h4,#work .work-sum,#work .work-tag span{transition:color .35s ease,background-color .35s ease,box-shadow .35s ease}
+#work .display,#work .sec-ko,#work .wk-cat,#work .work h4,#work .work-sum,#work .work-tag span{transition:color .35s ease,background-color .35s ease,box-shadow .35s ease}
 .dv-info,.ed .dv-info{margin:40px clamp(20px,6vw,88px) 0;padding:28px 0 0}
 .dv-solo .ed-head{padding:clamp(48px,7vw,96px) clamp(20px,6vw,88px) 0}
 .dv-solo .dv-info{padding-bottom:64px}
@@ -2110,18 +2039,6 @@ a.tl-card:focus-visible{outline:2px solid var(--ux-ink);outline-offset:3px}
 #about .ab-bento .bn-certs li:last-child{margin:0;padding:0!important;border:0}
 #about .ab-bento .bn-certs small{flex:none;font-size:14px;color:#6B6B6E}
 @media (max-width:900px){#about .ab-bento .bn-cert,#about .ab-bento .bn-act{grid-column:1!important;grid-row:auto!important}#about .ab-bento .bn{padding:28px!important}}
-/* How I Work: heading on the left, then three columns — small tag line, title, body, links to the works behind it */
-#fit .hw-hd{margin:0 0 clamp(40px,6vh,72px);text-align:start}
-#fit .hw-hd .display{margin:0}
-#fit .hw-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,56px);margin:0;padding:0;list-style:none}
-#fit .hw-col{display:flex;flex-direction:column;min-width:0;padding-top:24px;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent)}
-#fit .hw-k{margin:0 0 14px;font-size:14px;font-weight:500;color:color-mix(in srgb,currentColor 60%,transparent)}
-#fit .hw-t{margin:0 0 16px;font-size:clamp(22px,1rem + .8vw,28px);font-weight:700;line-height:1.3;letter-spacing:-.03em;text-wrap:balance;word-break:keep-all}
-#fit .hw-d{margin:0;font-size:16px;line-height:1.75;color:color-mix(in srgb,currentColor 78%,transparent);word-break:keep-all;text-wrap:pretty}
-#fit .hw-go{display:flex;flex-wrap:wrap;gap:8px 16px;margin:auto 0 0;padding-top:24px;font-size:14px;font-weight:600}
-#fit .hw-go a{color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
-#fit .hw-go a:hover{text-decoration-thickness:2px}
-@media (max-width:900px){#fit .hw-cols{grid-template-columns:1fr}}
 /* Bento tweaks: no diamond marks · skill rows spread to fill the card · one rule between certifications ·
    activities card on a darker gray gradient (secondary text darkened to stay readable) */
 #about .ab-bento .bn-dot{display:none!important}

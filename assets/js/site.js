@@ -38,11 +38,11 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
-  /* Job-specific versions: ?for=<key> swaps the hero lines, the Work intro, the three featured works,
-     the category order and the first open How I Work item. The versions are written in index.html (#job-versions).
-     A version can also hide works that don't fit the posting (hide), change short labels such as a menu item (text),
-     and replace a whole block with its own <template data-for="<key>" data-swap="<selector>"> (e.g. How I Work).
-     Runs before everything below, so the accordion, card reveal and category list see the final page. */
+  /* Job-specific versions: ?for=<key> swaps the tab title, the hero line, the featured works and the category order.
+     The versions are written in index.html (#job-versions). A version can also hide works that don't fit the posting (hide),
+     change short labels (text) or blocks (html), and add or replace a block with its own
+     <template data-for="<key>" data-swap|data-before="<selector>"> (e.g. Core Competencies, the About ending scene).
+     Runs before everything below, so the card reveal and category list see the final page. */
   var jobKey = (/[?&]for=([a-z0-9-]+)/.exec(location.search) || [])[1] || '';
   (function () {
     var data = $('#job-versions');
@@ -52,11 +52,6 @@
     if (!v) return;
     // base: a company version starts from another version (its settings, templates and styles) and changes only what it lists
     if (v.base && all[v.base]) { var b = all[v.base], m = {}; Object.keys(b).forEach(function (k) { m[k] = b[k]; }); Object.keys(v).forEach(function (k) { m[k] = v[k]; }); v = m; keys.push(v.base); }
-    function put(sel, val, asHtml) { var el = $(sel); if (el && val) el[asHtml ? 'innerHTML' : 'textContent'] = val; }
-    put('.hero-pos', v.pos);
-    put('.hero-intro', v.intro, true);
-    put('.hero-lbl', v.label);
-    put('#work .sec-hd .sec-ko', v.lead, true);
     if (v.title) document.title = v.title;
     keys.forEach(function (k) { document.documentElement.classList.add('v-' + k); });   // version-only styles (e.g. .v-marketing)
     // 공고 전용 블록: <template data-for>의 내용으로 data-swap 자리의 내용을 바꿉니다
@@ -98,14 +93,13 @@
         if (a && cats) cats.appendChild(a.closest('li'));
       });
     }
-    if (v.open) $$('.u044-it').forEach(function (it) { it.classList.toggle('open', it.style.order === String(v.open)); });
     track('portfolio_version', { version: jobKey });
   })();
 
   /* Category counts are read from the cards, so they stay right whichever works are featured */
-  $$('.wk-cat, .wk-sub').forEach(function (a) {
+  $$('.wk-cat').forEach(function (a) {
     var g = document.getElementById(a.getAttribute('href').slice(1)), n = g ? $$('.work:not([hidden])', g).length : 0;
-    var el = $(a.classList.contains('wk-cat') ? 'sup' : 'span', a);
+    var el = $('sup', a);
     if (el) el.textContent = (n < 10 ? '0' : '') + n;
   });
 
@@ -258,74 +252,21 @@
     window.addEventListener('load', fit);
   })();
 
-  /* Lucian UX/UI Prompt #044 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#044
-     FAQ accordion: one item open at a time, arrow keys move between questions. */
-  (function () {
-    var root = $('.u044');
-    if (!root) return;
-    // 항목은 두 열에 나뉘어 있으므로, 키보드 이동은 번호(order) 순서를 따릅니다
-    var items = $$('.u044-it', root).sort(function (a, b) { return (parseInt(a.style.order, 10) || 0) - (parseInt(b.style.order, 10) || 0); });
-    var qs = items.map(function (it) { return $('.u044-q', it); });
-    items.forEach(function (it, i) {
-      var q = qs[i], body = $('.u044-body', it);
-      q.id = 'fit-q' + i; body.id = 'fit-a' + i;
-      q.setAttribute('aria-controls', body.id); body.setAttribute('aria-labelledby', q.id);
-    });
-    function set(it, open) {
-      it.classList.toggle('open', open);
-      $('.u044-q', it).setAttribute('aria-expanded', String(open));
-    }
-    items.forEach(function (it, i) {
-      set(it, it.classList.contains('open'));
-      qs[i].addEventListener('click', function () {
-        var willOpen = !it.classList.contains('open');
-        items.forEach(function (o) { if (o !== it) set(o, false); });
-        set(it, willOpen);
-        if (willOpen) track('how_item_open', { item: ($('.u044-n', qs[i]) || {}).textContent || String(i + 1), item_title: (($('.u044-t', qs[i]) || qs[i]).textContent || '').trim() });
-      });
-      qs[i].addEventListener('keydown', function (e) {
-        var n = e.key === 'ArrowDown' ? i + 1 : e.key === 'ArrowUp' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? qs.length - 1 : -2;
-        if (n === -2) return;
-        e.preventDefault();
-        qs[(n + qs.length) % qs.length].focus();
-      });
-    });
-  })();
-
-  /* Fit Check: items 1·2, 3·4, … share one header height so both columns end at the same line */
-  (function () {
-    var its = $$('.u044-it').sort(function (a, b) { return (parseInt(a.style.order, 10) || 0) - (parseInt(b.style.order, 10) || 0); });
-    var qs = its.map(function (it) { return $('.u044-q', it); });
-    function even() {
-      qs.forEach(function (q) { q.style.minHeight = ''; });
-      if (!window.matchMedia('(min-width: 900px)').matches) return;
-      for (var i = 0; i + 1 < qs.length; i += 2) {
-        var h = Math.max(qs[i].offsetHeight, qs[i + 1].offsetHeight);
-        qs[i].style.minHeight = qs[i + 1].style.minHeight = h + 'px';
-      }
-    }
-    even();
-    window.addEventListener('resize', even);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(even);
-  })();
-
-  /* Work: Marketing / Design list sticks on the left, each with small addd / 개인 sub-items.
-     The category and sub-group whose cards are on screen turn dark; clicking glides to them. */
+  /* Work: Marketing / Design list sticks on the left.
+     The category whose cards are on screen turns dark; clicking glides to it. */
   (function () {
     var wk = $('.wk');
     if (!wk) return;
-    var links = $$('.wk-cat, .wk-sub', wk), cats = $$('.wk-cat', wk), subs = $$('.wk-sub', wk);
+    var cats = $$('.wk-cat', wk);
     function target(a) { return document.getElementById(a.getAttribute('href').slice(1)); }
-    var catG = cats.map(target), subG = subs.map(target), cc = -1, cs = -1;
+    var catG = cats.map(target), cc = -1;
     function mark(list, i) { list.forEach(function (a, k) { if (k === i) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); }
     function spy() {
-      var line = window.innerHeight * 0.5, i = 0, k = 0;
+      var line = window.innerHeight * 0.5, i = 0;
       catG.forEach(function (g, n) { if (g && g.getBoundingClientRect().top <= line) i = n; });
-      subG.forEach(function (g, n) { if (g && g.getBoundingClientRect().top <= line) k = n; });
       if (i !== cc) { cc = i; mark(cats, i); }
-      if (k !== cs) { cs = k; mark(subs, k); }
     }
-    links.forEach(function (a) {
+    cats.forEach(function (a) {
       a.addEventListener('click', function (e) {
         var t = target(a);
         if (!t) return;
@@ -628,7 +569,7 @@
       if (next && next !== current) open(next, $('[data-detail]', next));
     });
 
-    // 작업 이름 링크(a[data-open]: How I Work·공고 전용 블록·타임라인 카드)는 해당 작업 상세보기를 바로 엽니다
+    // 작업 이름 링크(a[data-open]: 타임라인 카드 등)는 해당 작업 상세보기를 바로 엽니다
     // (상세보기가 없는 작업은 링크대로 카드로 스크롤). 한 곳에서만 처리해 열기 이벤트가 두 번 쌓이지 않게 합니다.
     document.addEventListener('click', function (e) {
       var a = e.target.closest('a[data-open]'); if (!a) return;
